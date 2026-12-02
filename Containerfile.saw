@@ -33,7 +33,9 @@ RUN printf 'best=True\ninstall_weak_deps=False\ntsflags=nodocs\n' >> /etc/dnf/dn
 # prefetched repositories. Package list lives in rpms.in.yaml; exact
 # versions in rpms.lock.yaml.
 # - podman: rootless sandbox runtime, hard requirement of openshell-gateway
-# - python3: the in-guest installer (apply_bom.py) is Python
+# - python3: the in-guest installer (apply_bom.py) is Python and runs on the
+#   system interpreter. python3-pip is not installed: it vendors urllib3
+#   1.26.5 and idna 2.10, which the ACS scan reports as 7 patched High CVEs.
 # - cloud-init, qemu-guest-agent, openssh: VM provisioning on OpenShift Virtualization
 # - nodejs, nmap-ncat: carried over from the forge image; pending confirmation
 #   against the OpenShell installer package (RHAI-10799)
@@ -61,7 +63,6 @@ dnf install -y \
     openssh-server \
     podman \
     python3 \
-    python3-pip \
     qemu-guest-agent \
     openshell-cli \
     openshell-gateway \
