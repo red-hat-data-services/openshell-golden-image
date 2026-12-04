@@ -14,7 +14,9 @@ metadata:
       event == "push" && target_branch == "main" && (
           ".tekton/saw-disk-image-container-on-push.yaml".pathChanged() ||
           "argfile-saw-disk-image.conf".pathChanged() ||
-          "Containerfile.saw-disk-image".pathChanged()
+          "Containerfile.saw-disk-image".pathChanged() ||
+          "argfile-saw-disk-image-amd64.conf".pathChanged() ||
+          "argfile-saw-disk-image-aarch64.conf".pathChanged()
       )
   labels:
     appstudio.openshift.io/application: saw-golden-image

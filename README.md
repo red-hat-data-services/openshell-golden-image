@@ -43,9 +43,14 @@ OpenShell in production. The units ship disabled; the installer package
   `Containerfile.saw`.
 - `bib-saw.yaml`, `config/config-saw-qcow2.toml` — bootc-image-builder
   inputs for the qcow2 (source-image digest updated by Konflux nudge MRs).
-- `argfile-saw-disk-image.conf` — inputs for the multi-arch disk-image
-  container: per-arch qcow2 digests (updated by Konflux nudge MRs), the
-  image-pull secret, and the version.
+- `argfile-saw-disk-image.conf` — shared inputs for the multi-arch
+  disk-image container: the list of per-architecture digest files and the
+  version.
+- `argfile-saw-disk-image-amd64.conf`, `argfile-saw-disk-image-aarch64.conf`
+  — one qcow2 digest per file, one owner each. The Konflux nudge MRs of
+  `saw-qcow2-disk-image` and `saw-qcow2-disk-image-aarch64` touch only their
+  own file, so two parallel nudge MRs merge without reverting each other
+  (issue #21).
 
 ## Hermetic build (RHAI-15892)
 
