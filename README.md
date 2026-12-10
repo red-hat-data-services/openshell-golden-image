@@ -39,8 +39,10 @@ OpenShell in production. The units ship disabled; the installer package
 
 ## Build inputs
 
-- `argfile-saw.conf` — base image, vendor, version, pull secret for
-  `Containerfile.saw`.
+- `argfile-saw.conf` — base image (`tag@digest`), vendor, version for
+  `Containerfile.saw`. The tag names the RHEL EUS build for a person and
+  for Renovate. The digest fixes the exact content, so the container build
+  and `rpms.lock.yaml` resolve the same bytes on every run.
 - `bib-saw.yaml`, `config/config-saw-qcow2.toml` — bootc-image-builder
   inputs for the qcow2 (source-image digest updated by Konflux nudge MRs).
 - `argfile-saw-disk-image.conf` — shared inputs for the multi-arch
