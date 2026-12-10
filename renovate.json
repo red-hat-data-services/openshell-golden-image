@@ -24,7 +24,7 @@
         "argfile*.conf"
       ],
       "matchStrings": [
-        "BASE_IMAGE=(?<depName>.*):(?<currentValue>.*)"
+        "BASE_IMAGE=(?<depName>[^:@\\s]+(?:/[^:@\\s]+)+):(?<currentValue>[^@\\s]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?"
       ],
       "depNameTemplate": "{{depName}}",
       "datasourceTemplate": "docker",
